@@ -1,0 +1,15 @@
+services:
+  sap-mcp:
+    image: abap-accelerator-q:3.2.1-node22
+    platform: linux/amd64
+    environment:
+      SAP_HOST: ${SAP_HOST}
+      SAP_CLIENT: ${SAP_CLIENT}
+      SAP_USERNAME: ${SAP_USERNAME}
+      SAP_LANGUAGE: ${SAP_LANGUAGE}
+      SAP_SECURE: ${SAP_SECURE}
+      SAP_INSTANCE: ${SAP_INSTANCE}
+    volumes:
+      - ./secrets:/run/secrets:ro
+    command: node dist/index.js
+

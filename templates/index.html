@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ABAP Agent</title>
+    <link
+      rel="shortcut icon"
+   
+    />
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+    <!-- Marked.js for Markdown -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+      <!-- Monaco Editor Loader -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.45.0/min/vs/loader.min.js"></script>
+</head>
+<body>
+    <div class="app-wrapper">
+        <header>
+            <div class="branding">
+                <h1>ABAP Agent</h1>
+            </div>
+            <div class="status-indicator">
+                <span class="dot"></span> Connected
+            </div>
+        </header>
+        
+        <div class="main-container">
+            <!-- Left Pane: Chat -->
+            <section class="chat-pane">
+                <main class="chat-container" id="chat-container">
+                    <div class="message system">
+                        <div class="content">wdyt? Ready to assist with SAP tasks.</div>
+                    </div>
+                </main>
+                
+                <section class="context-panel" id="context-panel">
+                    <div class="context-header" onclick="toggleContext()">
+                        <span>Context / Logs</span>
+                        <span class="toggle-icon">▼</span>
+                    </div>
+                    <div class="context-content" id="context-content">
+                        <div class="log-entry">Waiting for tool execution...</div>
+                    </div>
+                </section>
+
+                <footer class="input-area">
+                    <textarea id="user-input" placeholder="Type your message..." rows="1"></textarea>
+                    <button id="send-btn">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="22" y1="2" x2="11" y2="13"></line>
+                            <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                        </svg>
+                    </button>
+                </footer>
+            </section>
+
+            <!-- Right Pane: Editor -->
+            <section class="editor-pane">
+                <div class="editor-header">
+                    <span>Code Editor</span>
+                    <span id="editor-status" style="font-size: 0.8em; color: #888;">Ready</span>
+                </div>
+                <div id="monaco-editor-container"></div>
+            </section>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+  </body>
+</html>
